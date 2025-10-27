@@ -1,0 +1,245 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Products — Showcase</title>
+  <meta name="description" content="Clean responsive product showcase built with plain HTML, CSS and JS. Edit in VS Code." />  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#06b6d4; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --max-width:1100px;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --gap:18px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #071023 100%); color:#e6eef6; -webkit-font-smoothing:antialiased;
+      display:flex; align-items:flex-start; justify-content:center; padding:36px 16px;
+    }
+    .site{width:100%; max-width:var(--max-width)}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,var(--accent), #7c3aed); display:flex; align-items:center; justify-content:center; font-weight:700}
+    .brand h1{font-size:18px; margin:0}
+    .brand p{margin:0;color:var(--muted); font-size:13px}
+
+    nav{display:flex; gap:12px; align-items:center}
+    .btn{background:var(--glass); border:1px solid rgba(255,255,255,0.04); padding:10px 14px; border-radius:10px; cursor:pointer}
+
+    /* Hero */
+    .hero{display:flex; gap:20px; align-items:center; justify-content:space-between; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:18px; border-radius:16px; box-shadow:var(--shadow); margin-bottom:22px}
+    .hero-left{max-width:62%}
+    .hero h2{margin:0 0 8px 0; font-size:20px}
+    .hero p{margin:0; color:var(--muted)}
+
+    /* Controls */
+    .controls{display:flex; gap:10px; align-items:center; margin:14px 0}
+    .search{flex:1; display:flex; align-items:center; gap:8px}
+    .search input{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+    .select{padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent}
+
+    /* Grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:var(--gap)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%; height:160px; object-fit:cover; display:block}
+    .card-body{padding:12px}
+    .card h3{margin:0 0 6px 0; font-size:15px}
+    .price-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .price{font-weight:700}
+    .muted{color:var(--muted); font-size:13px}
+    .card .actions{display:flex; gap:8px; margin-top:10px}
+
+    .primary{background:linear-gradient(90deg,var(--accent), #7c3aed); color:#02121a; padding:8px 10px; border-radius:9px; border:none; cursor:pointer}
+    .ghost{background:transparent; border:1px solid rgba(255,255,255,0.05); padding:8px 10px; border-radius:9px; cursor:pointer}
+
+    /* Modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; padding:20px}
+    .modal{background:linear-gradient(180deg,#041025 0%, #071426 100%); width:100%; max-width:880px; border-radius:14px; overflow:hidden}
+    .modal-grid{display:grid; grid-template-columns:1fr 1fr}
+    .modal img{width:100%; height:100%; object-fit:cover}
+    .modal .content{padding:18px}
+    .close{position:absolute; right:12px; top:12px; background:transparent; border:none; color:var(--muted); font-size:18px}
+
+    /* Footer */
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* Responsive tweaks */
+    @media (max-width:880px){
+      .hero{flex-direction:column; align-items:flex-start}
+      .hero-left{max-width:100%}
+      .modal-grid{grid-template-columns:1fr}
+      .card img{height:140px}
+    }
+  </style></head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <h1>Your Shop</h1>
+          <p>Showcase your products — edit in VS Code</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn">Sign in</button>
+        <button class="btn">Cart <span id="cart-count">0</span></button>
+      </nav>
+    </header><section class="hero">
+  <div class="hero-left">
+    <h2>Beautiful products, ready to sell</h2>
+    <p class="muted">This template is fully client-side. Replace product data with your own images and descriptions.</p>
+
+    <div class="controls">
+      <div class="search">
+        <input id="search" placeholder="Search products..." aria-label="Search products" />
+      </div>
+      <select id="category" class="select">
+        <option value="all">All categories</option>
+        <option value="clothing">Clothing</option>
+        <option value="accessories">Accessories</option>
+        <option value="electronics">Electronics</option>
+      </select>
+    </div>
+  </div>
+  <div>
+    <p class="muted">Pro tip: open this file in VS Code and run Live Server for instant reloads while editing.</p>
+  </div>
+</section>
+
+<main>
+  <div id="product-grid" class="grid"></div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <button class="close" id="modal-close">✕</button>
+      <div class="modal-grid">
+        <img id="modal-img" src="" alt=""/>
+        <div class="content">
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc" class="muted"></p>
+          <p style="margin-top:10px; font-weight:700" id="modal-price"></p>
+          <div style="margin-top:18px">
+            <button id="add-to-cart" class="primary">Add to cart</button>
+            <button id="buy-now" class="ghost">Buy now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built with ♥ — edit this file in VS Code to customize. Need help? Ask for features like theme, cart persistence, or checkout.
+</footer>
+
+  </div>  <script>
+    // ===== Sample products =====
+    const PRODUCTS = [
+      {id:1, title:'Classic Tee', category:'clothing', price:499, img:'https://via.placeholder.com/600x400?text=Classic+Tee', desc:'Comfortable cotton tee in multiple sizes.'},
+      {id:2, title:'Leather Wallet', category:'accessories', price:1299, img:'https://via.placeholder.com/600x400?text=Leather+Wallet', desc:'Hand-stitched genuine leather wallet.'},
+      {id:3, title:'Wireless Earbuds', category:'electronics', price:3499, img:'https://via.placeholder.com/600x400?text=Wireless+Earbuds', desc:'Compact earbuds with long battery life.'},
+      {id:4, title:'Denim Jacket', category:'clothing', price:2999, img:'https://via.placeholder.com/600x400?text=Denim+Jacket', desc:'Stylish denim jacket with warm lining.'},
+      {id:5, title:'Sunglasses', category:'accessories', price:899, img:'https://via.placeholder.com/600x400?text=Sunglasses', desc:'UV400 protection with modern frame.'}
+    ];
+
+    // ===== App state =====
+    let cart = [];
+    const grid = document.getElementById('product-grid');
+    const searchInput = document.getElementById('search');
+    const categorySelect = document.getElementById('category');
+    const cartCount = document.getElementById('cart-count');
+
+    function formatPrice(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+    function renderProducts(list){
+      grid.innerHTML = '';
+      if(!list.length){ grid.innerHTML = '<p class="muted">No products found.</p>'; return }
+      list.forEach(p=>{
+        const el = document.createElement('article'); el.className='card';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.title}"/>
+          <div class="card-body">
+            <h3>${p.title}</h3>
+            <div class="muted">${p.category}</div>
+            <div class="price-row">
+              <div class="price">${formatPrice(p.price)}</div>
+              <div class="muted">In stock</div>
+            </div>
+            <div class="actions">
+              <button class="primary" data-id="${p.id}">View</button>
+              <button class="ghost" data-add="${p.id}">Add</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function updateCartCount(){ cartCount.textContent = cart.length }
+
+    // Modal
+    const backdrop = document.getElementById('modal-backdrop');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalPrice = document.getElementById('modal-price');
+    const modalClose = document.getElementById('modal-close');
+    const addToCartBtn = document.getElementById('add-to-cart');
+
+    function openModal(product){
+      modalImg.src = product.img;
+      modalImg.alt = product.title;
+      modalTitle.textContent = product.title;
+      modalDesc.textContent = product.desc;
+      modalPrice.textContent = formatPrice(product.price);
+      backdrop.style.display = 'flex'; backdrop.setAttribute('aria-hidden','false');
+      addToCartBtn.dataset.id = product.id;
+    }
+    function closeModal(){ backdrop.style.display = 'none'; backdrop.setAttribute('aria-hidden','true'); }
+    modalClose.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) closeModal() });
+
+    // Delegated clicks
+    document.addEventListener('click', (e)=>{
+      const view = e.target.closest('[data-id]');
+      if(view){ const id = +view.dataset.id; const p = PRODUCTS.find(x=>x.id===id); if(p) openModal(p); return }
+      const add = e.target.closest('[data-add]');
+      if(add){ const id = +add.dataset.add; const p = PRODUCTS.find(x=>x.id===id); if(p){ cart.push(p); updateCartCount(); alert(p.title + ' added to cart'); } }
+    });
+
+    addToCartBtn.addEventListener('click', ()=>{ const id = +addToCartBtn.dataset.id; const p = PRODUCTS.find(x=>x.id===id); if(p){ cart.push(p); updateCartCount(); alert(p.title + ' added to cart'); closeModal(); } });
+
+    // Search + filter
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      const filtered = PRODUCTS.filter(p=>{
+        const matchesQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const matchesCat = cat==='all' || p.category===cat;
+        return matchesQ && matchesCat;
+      });
+      renderProducts(filtered);
+    }
+    searchInput.addEventListener('input', applyFilters);
+    categorySelect.addEventListener('change', applyFilters);
+
+    // Initial render
+    renderProducts(PRODUCTS);
+    updateCartCount();
+
+    // ===== Tips: customize below =====
+    // - Replace PRODUCTS array with your real products or fetch from an API.
+    // - Replace placeholder images with your own hosted images.
+    // - To persist cart across reloads, use localStorage.
+    // - To accept payments, integrate a payment provider (Razorpay, Stripe etc.) on a server.
+  </script></body>
+</html>
